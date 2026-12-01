@@ -41,13 +41,23 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         cardDitolak = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        cardPerluPerhatian = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        cariData = new javax.swing.JTextField();
-        unduhRekap = new javax.swing.JButton();
-        cariKategori = new javax.swing.JComboBox<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelData = new javax.swing.JTable();
+        validasi = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tabelUlasan = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        balasUlasan = new javax.swing.JTextField();
+        balas = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        profilNamaUnit = new javax.swing.JLabel();
+        profilBidang = new javax.swing.JLabel();
+        profilDeskripsi = new javax.swing.JLabel();
+        profilWewenang = new javax.swing.JLabel();
+        profilEmail = new javax.swing.JLabel();
+        profilLokasi = new javax.swing.JLabel();
+        profilJam = new javax.swing.JLabel();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -159,29 +169,6 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
                 .addGap(14, 14, 14))
         );
 
-        cardPerluPerhatian.setBackground(new java.awt.Color(204, 204, 204));
-        cardPerluPerhatian.setMinimumSize(new java.awt.Dimension(145, 100));
-        cardPerluPerhatian.setPreferredSize(new java.awt.Dimension(145, 100));
-
-        jLabel7.setText("Perlu Perhatian");
-
-        javax.swing.GroupLayout cardPerluPerhatianLayout = new javax.swing.GroupLayout(cardPerluPerhatian);
-        cardPerluPerhatian.setLayout(cardPerluPerhatianLayout);
-        cardPerluPerhatianLayout.setHorizontalGroup(
-            cardPerluPerhatianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(cardPerluPerhatianLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel7)
-                .addContainerGap(61, Short.MAX_VALUE))
-        );
-        cardPerluPerhatianLayout.setVerticalGroup(
-            cardPerluPerhatianLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardPerluPerhatianLayout.createSequentialGroup()
-                .addContainerGap(69, Short.MAX_VALUE)
-                .addComponent(jLabel7)
-                .addGap(15, 15, 15))
-        );
-
         javax.swing.GroupLayout mainPanelLayout = new javax.swing.GroupLayout(mainPanel);
         mainPanel.setLayout(mainPanelLayout);
         mainPanelLayout.setHorizontalGroup(
@@ -194,16 +181,13 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
                 .addComponent(cardSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cardDitolak, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cardPerluPerhatian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         mainPanelLayout.setVerticalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(cardPerluPerhatian, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cardMenunggu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cardDitolak, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cardSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -212,18 +196,6 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         );
 
         getContentPane().add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 81, -1, -1));
-
-        cariData.setText("Cari laporan sarpras berdasarkan nomor tiket, judul, atau nama mahasiswa...");
-        cariData.addActionListener(this::cariDataActionPerformed);
-        getContentPane().add(cariData, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 204, 600, -1));
-
-        unduhRekap.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        unduhRekap.setText("Unduh Rekap (30 Hari)");
-        unduhRekap.addActionListener(this::unduhRekapActionPerformed);
-        getContentPane().add(unduhRekap, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 200, 135, 35));
-
-        cariKategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        getContentPane().add(cariKategori, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 30, 143, -1));
 
         tabelData.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -238,18 +210,94 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tabelData);
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 747, 146));
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 600, 146));
+
+        validasi.setText("Validasi");
+        getContentPane().add(validasi, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, -1, -1));
+
+        tabelUlasan.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(tabelUlasan);
+
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 460, 600, 140));
+
+        jLabel1.setText("Tabel Pengaduan");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, -1, -1));
+
+        jLabel2.setText("Tabel Ulasan");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, -1, -1));
+        getContentPane().add(balasUlasan, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 630, 250, 100));
+
+        balas.setText("Balas Ulasan");
+        getContentPane().add(balas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 740, -1, -1));
+
+        jPanel1.setBackground(new java.awt.Color(204, 255, 255));
+
+        profilNamaUnit.setText("Nama Unit");
+
+        profilBidang.setText("Bidang");
+
+        profilDeskripsi.setText("Deskripsi");
+
+        profilWewenang.setText("Wewenang");
+
+        profilEmail.setText("Email");
+
+        profilLokasi.setText("Lokasi");
+
+        profilJam.setText("Jam");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(profilNamaUnit)
+                .addGap(18, 18, 18)
+                .addComponent(profilBidang)
+                .addGap(18, 18, 18)
+                .addComponent(profilDeskripsi)
+                .addGap(18, 18, 18)
+                .addComponent(profilWewenang)
+                .addGap(18, 18, 18)
+                .addComponent(profilEmail)
+                .addGap(18, 18, 18)
+                .addComponent(profilLokasi)
+                .addGap(18, 18, 18)
+                .addComponent(profilJam)
+                .addContainerGap(27, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(profilNamaUnit)
+                    .addComponent(profilBidang)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(profilDeskripsi)
+                        .addComponent(profilWewenang)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(profilEmail)
+                            .addComponent(profilLokasi)
+                            .addComponent(profilJam))))
+                .addContainerGap(78, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 810, 440, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void unduhRekapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_unduhRekapActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_unduhRekapActionPerformed
-
-    private void cariDataActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cariDataActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cariDataActionPerformed
 
     /**
      * @param args the command line arguments
@@ -277,25 +325,35 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton balas;
+    private javax.swing.JTextField balasUlasan;
     private javax.swing.JPanel cardDalamPenanganan;
     private javax.swing.JPanel cardDitolak;
     private javax.swing.JPanel cardMenunggu;
-    private javax.swing.JPanel cardPerluPerhatian;
     private javax.swing.JPanel cardSelesai;
-    private javax.swing.JTextField cariData;
-    private javax.swing.JComboBox<String> cariKategori;
     private javax.swing.JLabel deskripsi;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel judul;
     private javax.swing.JPanel mainPanel;
+    private javax.swing.JLabel profilBidang;
+    private javax.swing.JLabel profilDeskripsi;
+    private javax.swing.JLabel profilEmail;
+    private javax.swing.JLabel profilJam;
+    private javax.swing.JLabel profilLokasi;
+    private javax.swing.JLabel profilNamaUnit;
+    private javax.swing.JLabel profilWewenang;
     private javax.swing.JTable tabelData;
-    private javax.swing.JButton unduhRekap;
+    private javax.swing.JTable tabelUlasan;
+    private javax.swing.JButton validasi;
     // End of variables declaration//GEN-END:variables
 }
