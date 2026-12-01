@@ -43,10 +43,8 @@ public class LoginUnitForm extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        email = new javax.swing.JTextField();
-        jLabel15 = new javax.swing.JLabel();
         login = new javax.swing.JButton();
-        password = new javax.swing.JPasswordField();
+        pilihUnit = new javax.swing.JComboBox<>();
 
         jPasswordField1.setText("jPasswordField1");
 
@@ -114,32 +112,26 @@ public class LoginUnitForm extends javax.swing.JFrame {
         getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 110, -1, -1));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel14.setText("Email");
+        jLabel14.setText("Unit");
         getContentPane().add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 140, -1, -1));
-
-        email.addActionListener(this::emailActionPerformed);
-        getContentPane().add(email, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 160, 190, -1));
-
-        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel15.setText("Password");
-        getContentPane().add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 190, -1, -1));
 
         login.setBackground(new java.awt.Color(0, 0, 204));
         login.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         login.setForeground(new java.awt.Color(255, 255, 255));
         login.setText("LOGIN");
         login.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        getContentPane().add(login, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 240, 190, 20));
+        getContentPane().add(login, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 190, 190, 20));
 
-        password.setText("jPasswordField2");
-        getContentPane().add(password, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 210, 190, -1));
+        pilihUnit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        pilihUnit.addActionListener(this::pilihUnitActionPerformed);
+        getContentPane().add(pilihUnit, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 160, 190, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void emailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emailActionPerformed
+    private void pilihUnitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pilihUnitActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_emailActionPerformed
+    }//GEN-LAST:event_pilihUnitActionPerformed
 
     /**
      * @param args the command line arguments
@@ -167,14 +159,12 @@ public class LoginUnitForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField email;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -185,6 +175,6 @@ public class LoginUnitForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JButton login;
-    private javax.swing.JPasswordField password;
+    private javax.swing.JComboBox<String> pilihUnit;
     // End of variables declaration//GEN-END:variables
 }
