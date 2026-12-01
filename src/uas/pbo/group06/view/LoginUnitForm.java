@@ -4,12 +4,16 @@
  */
 package uas.pbo.group06.view;
 
+import uas.pbo.group06.config.*;
+import uas.pbo.group06.model.unit.*;
+import uas.pbo.group06.service.*;
+
 /**
  *
  * @author Calvin
  */
 public class LoginUnitForm extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginUnitForm.class.getName());
 
     /**
@@ -17,6 +21,9 @@ public class LoginUnitForm extends javax.swing.JFrame {
      */
     public LoginUnitForm() {
         initComponents();
+        pilihUnit.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"Sekjur", "Admin Prodi", "Kajur", "KPS"}));
+        login.addActionListener(this::loginActionPerformed);
     }
 
     /**
@@ -28,7 +35,6 @@ public class LoginUnitForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPasswordField1 = new javax.swing.JPasswordField();
         jLabel3 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -45,8 +51,6 @@ public class LoginUnitForm extends javax.swing.JFrame {
         jLabel14 = new javax.swing.JLabel();
         login = new javax.swing.JButton();
         pilihUnit = new javax.swing.JComboBox<>();
-
-        jPasswordField1.setText("jPasswordField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -120,6 +124,7 @@ public class LoginUnitForm extends javax.swing.JFrame {
         login.setForeground(new java.awt.Color(255, 255, 255));
         login.setText("LOGIN");
         login.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        login.addActionListener(this::loginActionPerformed);
         getContentPane().add(login, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 190, 190, 20));
 
         pilihUnit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -132,6 +137,38 @@ public class LoginUnitForm extends javax.swing.JFrame {
     private void pilihUnitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pilihUnitActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_pilihUnitActionPerformed
+
+    private void loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginActionPerformed
+        // TODO add your handling code here:
+        String pilihan = (String) pilihUnit.getSelectedItem();
+        if (pilihan == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Silakan pilih unit terlebih dahulu.");
+            return;
+        }
+
+        UnitPengelola unit;
+        switch (pilihan) {
+            case "Sekjur":
+                unit = new UnitSekjur();
+                break;
+            case "Admin Prodi":
+                unit = new UnitAdminProdi();
+                break;
+            case "Kajur":
+                unit = new UnitKajur();
+                break;
+            case "KPS":
+                unit = new UnitKps();
+                break;
+            default:
+                javax.swing.JOptionPane.showMessageDialog(this, "Unit tidak dikenali: " + pilihan);
+                return;
+        }
+
+        DashboardUnitService service = new DashboardUnitService(new MysqlConfig());
+        new DashboardUnitFrame(unit, service).setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_loginActionPerformed
 
     /**
      * @param args the command line arguments
@@ -173,7 +210,6 @@ public class LoginUnitForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JPasswordField jPasswordField1;
     private javax.swing.JButton login;
     private javax.swing.JComboBox<String> pilihUnit;
     // End of variables declaration//GEN-END:variables
