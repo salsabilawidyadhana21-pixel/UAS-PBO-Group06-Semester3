@@ -10,8 +10,8 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import uas.pbo.group06.model.Laporan;
 import uas.pbo.group06.model.Ulasan;
-import uas.pbo.group06.model.unit.UnitPengelola;
 import uas.pbo.group06.service.DashboardUnitService;
+import uas.pbo.group06.model.unit.*;
 
 /**
  *
@@ -37,6 +37,15 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         this();
         this.unit = unit;
         this.service = service;
+        if (unit instanceof UnitSekjur) {
+            gantiStatus.setSelectedItem("Sekretariat Jurusan (Sekjur)");
+        } else if (unit instanceof UnitAdminProdi) {
+            gantiStatus.setSelectedItem("Admin Prodi");
+        } else if (unit instanceof UnitKajur) {
+            gantiStatus.setSelectedItem("Ketua Jurusan (Kajur)");
+        } else if (unit instanceof UnitKps) {
+            gantiStatus.setSelectedItem("Ketua Program Studi (KPS)");
+        }
         isiProfilUnit();
         muatDataLaporan();
         muatUlasan();
@@ -81,6 +90,7 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelData = new javax.swing.JTable();
         deskripsi = new javax.swing.JLabel();
+        gantiStatus = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -106,37 +116,34 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addComponent(profilNamaUnit)
-                .addGap(18, 18, 18)
-                .addComponent(profilBidang)
-                .addGap(18, 18, 18)
-                .addComponent(profilDeskripsi)
-                .addGap(18, 18, 18)
-                .addComponent(profilWewenang)
-                .addGap(18, 18, 18)
-                .addComponent(profilEmail)
-                .addGap(18, 18, 18)
-                .addComponent(profilLokasi)
-                .addGap(18, 18, 18)
-                .addComponent(profilJam)
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(profilJam)
+                    .addComponent(profilLokasi)
+                    .addComponent(profilEmail)
+                    .addComponent(profilWewenang)
+                    .addComponent(profilDeskripsi)
+                    .addComponent(profilBidang)
+                    .addComponent(profilNamaUnit))
+                .addContainerGap(263, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(profilEmail)
-                        .addComponent(profilLokasi)
-                        .addComponent(profilJam))
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(profilDeskripsi)
-                        .addComponent(profilWewenang))
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(profilNamaUnit)
-                        .addComponent(profilBidang)))
-                .addContainerGap(78, Short.MAX_VALUE))
+                .addComponent(profilNamaUnit)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilBidang)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilDeskripsi)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilWewenang)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilEmail)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilLokasi)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profilJam)
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         jLabel2.setText("Tabel Ulasan");
@@ -291,11 +298,21 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
         deskripsi.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         deskripsi.setText("Kelola disposisi pengaduan fasilitas kelas, lab komputer, proyektor, AC, dan sarana prasarana Gedung Sipil & JTI.");
 
+        gantiStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        gantiStatus.setAlignmentY(0.0F);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 632, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(gantiStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(25, 25, 25))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(264, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel2Layout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -309,18 +326,20 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
                         .addComponent(jLabel2)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(balasUlasan, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(balas)
-                        .addGroup(jPanel2Layout.createSequentialGroup()
-                            .addGap(80, 80, 80)
-                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(balas))
                     .addGap(0, 0, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1033, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(gantiStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 738, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(87, 87, 87))
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addGap(0, 39, Short.MAX_VALUE)
                     .addComponent(judul)
                     .addGap(8, 8, 8)
                     .addComponent(deskripsi)
@@ -340,9 +359,7 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
                     .addComponent(balasUlasan, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(10, 10, 10)
                     .addComponent(balas)
-                    .addGap(47, 47, 47)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+                    .addGap(0, 268, Short.MAX_VALUE)))
         );
 
         jScrollPane4.setViewportView(jPanel2);
@@ -353,11 +370,34 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void siapkanKomponen() {
-        comboStatus = new javax.swing.JComboBox<>(new String[]{
-            "Menunggu Validasi", "Dalam Penanganan", "Selesai", "Ditolak"
+        gantiStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+            "Sekretariat Jurusan (Sekjur)",
+            "Admin Prodi",
+            "Ketua Jurusan (Kajur)",
+            "Ketua Program Studi (KPS)"
+        }));
+
+        gantiStatus.addActionListener(evt -> {
+            String pilihan = (String) gantiStatus.getSelectedItem();
+            if (pilihan == null) {
+                return;
+            }
+            switch (pilihan) {
+                case "Sekretariat Jurusan (Sekjur)" ->
+                    this.unit = new UnitSekjur();
+                case "Admin Prodi" ->
+                    this.unit = new UnitAdminProdi();
+                case "Ketua Jurusan (Kajur)" ->
+                    this.unit = new UnitKajur();
+                case "Ketua Program Studi (KPS)" ->
+                    this.unit = new UnitKps();
+            }
+            isiProfilUnit();
+            muatDataLaporan();
+            muatUlasan();
         });
-        getContentPane().add(comboStatus,
-                new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 388, 170, -1));
+
+        jScrollPane4.getVerticalScrollBar().setUnitIncrement(16);
 
         validasi.addActionListener(this::validasiActionPerformed);
         balas.addActionListener(this::balasActionPerformed);
@@ -452,7 +492,19 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
             return;
         }
         String noTiket = String.valueOf(tabelData.getValueAt(row, 0));
-        String statusBaru = (String) comboStatus.getSelectedItem();
+        String[] opsiStatus = {"Menunggu Validasi", "Dalam Penanganan", "Selesai", "Ditolak"};
+        String statusBaru = (String) JOptionPane.showInputDialog(
+                this,
+                "Pilih status baru untuk tiket " + noTiket + ":",
+                "Validasi Laporan",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opsiStatus,
+                opsiStatus[0]
+        );
+        if (statusBaru == null) {
+            return;
+        }
         try {
             service.ubahStatusLaporan(noTiket, statusBaru);
             muatDataLaporan();
@@ -525,6 +577,7 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
     private javax.swing.JPanel cardMenunggu;
     private javax.swing.JPanel cardSelesai;
     private javax.swing.JLabel deskripsi;
+    private javax.swing.JComboBox<String> gantiStatus;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
