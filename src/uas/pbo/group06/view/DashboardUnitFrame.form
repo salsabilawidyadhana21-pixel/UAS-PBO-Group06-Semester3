@@ -397,17 +397,19 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="profilNamaUnit" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="profilBidang" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Group type="103" alignment="3" groupAlignment="3" attributes="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="103" alignment="0" groupAlignment="3" attributes="0">
+                          <Component id="profilEmail" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="profilLokasi" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="profilJam" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="profilDeskripsi" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="profilWewenang" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Group type="103" alignment="3" groupAlignment="3" attributes="0">
-                              <Component id="profilEmail" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="profilLokasi" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="profilJam" alignment="3" min="-2" max="-2" attributes="0"/>
-                          </Group>
+                      </Group>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="profilNamaUnit" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="profilBidang" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace pref="78" max="32767" attributes="0"/>

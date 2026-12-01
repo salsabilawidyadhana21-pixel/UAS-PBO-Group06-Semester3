@@ -4,19 +4,42 @@
  */
 package uas.pbo.group06.view;
 
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import uas.pbo.group06.model.Laporan;
+import uas.pbo.group06.model.Ulasan;
+import uas.pbo.group06.model.unit.UnitPengelola;
+import uas.pbo.group06.service.DashboardUnitService;
+
 /**
  *
  * @author Calvin
  */
 public class DashboardUnitFrame extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DashboardUnitFrame.class.getName());
+
+    private UnitPengelola unit;
+    private DashboardUnitService service;
+    private javax.swing.JComboBox<String> comboStatus;
 
     /**
      * Creates new form DashboardUnitFrame
      */
     public DashboardUnitFrame() {
         initComponents();
+        siapkanKomponen();
+    }
+
+    public DashboardUnitFrame(UnitPengelola unit, DashboardUnitService service) {
+        this();
+        this.unit = unit;
+        this.service = service;
+        isiProfilUnit();
+        muatDataLaporan();
+        muatUlasan();
     }
 
     /**
@@ -281,16 +304,17 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(profilNamaUnit)
-                    .addComponent(profilBidang)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(profilEmail)
+                        .addComponent(profilLokasi)
+                        .addComponent(profilJam))
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(profilDeskripsi)
-                        .addComponent(profilWewenang)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(profilEmail)
-                            .addComponent(profilLokasi)
-                            .addComponent(profilJam))))
+                        .addComponent(profilWewenang))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(profilNamaUnit)
+                        .addComponent(profilBidang)))
                 .addContainerGap(78, Short.MAX_VALUE))
         );
 
@@ -298,6 +322,146 @@ public class DashboardUnitFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void siapkanKomponen() {
+        comboStatus = new javax.swing.JComboBox<>(new String[]{
+            "Menunggu Validasi", "Dalam Penanganan", "Selesai", "Ditolak"
+        });
+        getContentPane().add(comboStatus,
+                new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 388, 170, -1));
+
+        validasi.addActionListener(this::validasiActionPerformed);
+        balas.addActionListener(this::balasActionPerformed);
+
+        tabelData.setModel(new DefaultTableModel(
+                new Object[][]{},
+                new String[]{"No Tiket", "Nama Pelapor", "NIM", "Judul Laporan", "Tanggal", "Status"}
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        });
+
+        tabelUlasan.setModel(new DefaultTableModel(
+                new Object[][]{},
+                new String[]{"ID Ulasan", "No Tiket", "Nama Mahasiswa", "Isi Ulasan", "Balasan Unit", "Waktu"}
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        });
+    }
+
+    private void isiProfilUnit() {
+        if (unit == null) {
+            return;
+        }
+        judul.setText(unit.getJudulDashboard());
+        deskripsi.setText(unit.getDeskripsiSingkat());
+        profilNamaUnit.setText("Unit: " + unit.getNamaUnit());
+        profilBidang.setText("Bidang: " + unit.getBidangLayanan());
+        profilDeskripsi.setText("Deskripsi: " + unit.getDeskripsiSingkat());
+        profilWewenang.setText("Wewenang: " + unit.getWewenangLengkap());
+        profilEmail.setText("Email: " + unit.getEmailKedinas());
+        profilLokasi.setText("Lokasi: " + unit.getLokasiKantor());
+        profilJam.setText("Jam: " + unit.getJamPelayanan());
+    }
+
+    private void muatDataLaporan() {
+        if (service == null || unit == null) {
+            return;
+        }
+        try {
+            List<Laporan> daftar = service.getDaftarLaporanUnit(unit.getIdUnit());
+            DefaultTableModel model = (DefaultTableModel) tabelData.getModel();
+            model.setRowCount(0);
+            for (Laporan l : daftar) {
+                model.addRow(new Object[]{
+                    l.getNoTiket(), l.getNamaPelapor(), l.getNimPelapor(),
+                    l.getJudulLaporan(), l.getTanggal(), l.getStatus()
+                });
+            }
+            jLabel3.setText("Menunggu Validasi: " + service.hitungJumlahByStatus(daftar, "Menunggu Validasi"));
+            jLabel4.setText("Dalam Penanganan: " + service.hitungJumlahByStatus(daftar, "Dalam Penanganan"));
+            jLabel5.setText("Selesai: " + service.hitungJumlahByStatus(daftar, "Selesai"));
+            jLabel6.setText("Ditolak: " + service.hitungJumlahByStatus(daftar, "Ditolak"));
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat laporan: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void muatUlasan() {
+        if (service == null) {
+            return;
+        }
+        try {
+            List<Ulasan> daftar = service.getDaftarUlasan();
+            DefaultTableModel model = (DefaultTableModel) tabelUlasan.getModel();
+            model.setRowCount(0);
+            for (Ulasan u : daftar) {
+                model.addRow(new Object[]{
+                    u.getIdUlasan(), u.getNoTiket(), u.getNamaMahasiswa(),
+                    u.getIsiUlasan(), u.getBalasanUnit(), u.getWaktu()
+                });
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat ulasan: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void validasiActionPerformed(java.awt.event.ActionEvent evt) {
+        if (service == null) {
+            return;
+        }
+        int row = tabelData.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih baris laporan yang ingin divalidasi.");
+            return;
+        }
+        String noTiket = String.valueOf(tabelData.getValueAt(row, 0));
+        String statusBaru = (String) comboStatus.getSelectedItem();
+        try {
+            service.ubahStatusLaporan(noTiket, statusBaru);
+            muatDataLaporan();
+            JOptionPane.showMessageDialog(this,
+                    "Status laporan " + noTiket + " diubah menjadi " + statusBaru + ".");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal mengubah status: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Validasi", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void balasActionPerformed(java.awt.event.ActionEvent evt) {
+        if (service == null) {
+            return;
+        }
+        int row = tabelUlasan.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih baris ulasan yang ingin dibalas.");
+            return;
+        }
+        int idUlasan = Integer.parseInt(String.valueOf(tabelUlasan.getValueAt(row, 0)));
+        String balasan = balasUlasan.getText();
+        try {
+            service.kirimBalasanUlasan(idUlasan, balasan);
+            balasUlasan.setText("");
+            muatUlasan();
+            JOptionPane.showMessageDialog(this, "Balasan ulasan berhasil dikirim.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Gagal mengirim balasan: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Validasi", JOptionPane.WARNING_MESSAGE);
+        }
+    }
 
     /**
      * @param args the command line arguments
